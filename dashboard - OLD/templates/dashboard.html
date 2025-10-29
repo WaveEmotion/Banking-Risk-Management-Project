@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking Dashboard</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h2>Customers</h2>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>DOB</th><th>Passport</th><th>Country</th><th>Risk</th></tr>
+      {% for c in customers %}
+      <tr>
+        <td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.dob }}</td><td>{{ c.passport_no }}</td><td>{{ c.country }}</td><td>{{ c.risk_level }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Transactions</h2>
+    <table>
+        <tr><th>ID</th><th>Sender</th><th>Receiver</th><th>Amount</th><th>Currency</th><th>Protocol</th><th>Timestamp</th></tr>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.id }}</td><td>{{ t.sender_id }}</td><td>{{ t.receiver_id }}</td><td>{{ t.amount }}</td><td>{{ t.currency }}</td><td>{{ t.protocol }}</td><td>{{ t.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>AML Alerts</h2>
+    <ul>
+        {% for a in aml %}
+        <li>Txn ID {{ a.id }} flagged ({{ a.protocol }} - ${{ a.amount }})</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Compliance Gaps</h2>
+    <ul>
+        {% for g in gaps %}
+        <li>{{ g }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

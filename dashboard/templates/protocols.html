@@ -1,0 +1,14 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Protocol Messages</title></head>
+<body>
+    <h1>Upload SWIFT or FIX Message</h1>
+    <form action="http://localhost:5003/upload/swift" method="post" enctype="multipart/form-data">
+        <p>SWIFT File: <input type="file" name="file"><input type="submit" value="Upload SWIFT"></p>
+    </form>
+    <form action="http://localhost:5004/upload/fix" method="post" enctype="multipart/form-data">
+        <p>FIX File: <input type="file" name="file"><input type="submit" value="Upload FIX"></p>
+    </form>
+</body>
+</html>
